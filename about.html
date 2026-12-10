@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Michael Kloti, Inc.</title>
+<meta name="claude:search" content="Website pages for a Minnesota building design firm: home with a 3D lake house that goes from blueprint to built, portfolio, about, client reviews and a consultation booking page. Black, white and grey with a red accent and a blueprint blue.">
+<meta name="description" content="Michael Kloti, Inc. is a Minnesota building design firm for custom homes, lake houses, remodels and additions.">
+<style>
+  /* One continuous dark page: a faint blueprint grid and soft light run under every section, so the page flows without hard bands. */
+  :root { --bg: #0b0d10; --bg2: #101318; --panel: rgba(255,255,255,.035); --panel2: #14181e; --line: rgba(255,255,255,.12);
+    --ink: #f3f3f1; --char: #d5d7da; --muted: #9ea4ad; --soft: #14181e; --paper: #0b0d10;
+    --red: #e1251b; --blue: #0f3a66; --glow: #2f6fb8;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "SF Mono", Menlo, Consolas, monospace; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; position: relative; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vw 50vh at 85% 10%, rgba(47,111,184,.16), transparent 70%),
+      radial-gradient(50vw 50vh at 5% 70%, rgba(225,37,27,.07), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 47px, rgba(170,200,240,.045) 47px 48px),
+      repeating-linear-gradient(90deg, transparent 0 47px, rgba(170,200,240,.045) 47px 48px),
+      var(--bg); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  section { position: relative; }
+
+  /* Sections drift in as they reach the screen. */
+  .rv { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Header */
+  .mk-head { position: sticky; top: 0; z-index: 60; background: rgba(11,13,16,.72); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
+  .mk-head .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; }
+  .mk-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .mk-brand svg { width: 54px; height: auto; flex: none; }
+  .mk-brand .n { font-size: 17px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; }
+  .mk-brand .n small { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .mk-nav { display: flex; align-items: center; gap: 28px; }
+  .mk-nav a.l { text-decoration: none; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--char); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .mk-nav a.l:hover, .mk-nav a.l[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #0b0d10; font: 600 13px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.ghost, .btn.outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  .btn.ghost:hover, .btn.outline-light:hover { border-color: #fff; background: rgba(255,255,255,.07); }
+  .btn.light { background: #fff; color: #0b0d10; border-color: #fff; }
+  .btn.light:hover { background: var(--red); color: #fff; border-color: var(--red); }
+  .mk-menu { display: none; }
+  @media (max-width: 960px) {
+    .mk-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: rgba(11,13,16,.97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 28px 22px; }
+    .mk-nav a.l { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .mk-nav .btn { margin-top: 16px; }
+    .mk-head.open .mk-nav { display: flex; }
+    .mk-menu { display: inline-flex; background: none; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 16px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .mk-brand svg { width: 44px; }
+    .mk-brand .n { font-size: 15px; }
+    .mk-brand .n small { font-size: 8.5px; }
+  }
+
+  /* Type */
+  .page-head { padding: 96px 0 44px; }
+  .eyebrow { display: inline-block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
+  .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--red); vertical-align: middle; margin-right: 10px; }
+  h1 { font-size: clamp(42px, 7vw, 88px); line-height: 1; letter-spacing: -0.025em; margin: 0 0 22px; font-weight: 700; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; text-wrap: balance; }
+  h1 em, h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.85); }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .intro { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 700px; margin: 0; }
+  .tag { display: inline-block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px; }
+  .ai-note { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .band { padding: clamp(70px, 10vw, 130px) 0; }
+
+  /* Footer */
+  .mk-cta { margin-top: 40px; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15,58,102,.25), rgba(11,13,16,0) 70%); }
+  .mk-cta .container { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; padding-top: 90px; padding-bottom: 70px; }
+  .mk-cta h2 { color: #fff; }
+  .mk-cta p { color: var(--muted); font-size: 18px; max-width: 540px; margin: 0 0 28px; }
+  .mk-cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mk-cta .rule { width: 44px; height: 3px; background: var(--red); margin-bottom: 24px; }
+  .mk-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; align-content: start; }
+  .mk-contact li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .mk-contact b { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .mk-contact a, .mk-contact span { color: #fff; text-decoration: none; font-size: 18px; }
+  .mk-contact a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 5px; }
+  .mk-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .mk-foot .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 26px; }
+  .mk-foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .mk-foot a { color: var(--char); text-decoration: none; }
+  .mk-foot a:hover { color: #fff; }
+  @media (max-width: 820px) { .mk-cta .container { grid-template-columns: 1fr; gap: 36px; padding-top: 64px; } .page-head { padding: 56px 0 30px; } }
+  @media (max-width: 560px) { .container { padding: 0 18px; } .mk-cta .actions .btn { width: 100%; } }
+
+  .art-hero { position: relative; min-height: 520px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #1b2a3f; }
+  .art-hero .art { position: absolute; inset: 0; }
+  .art-hero .art svg { width: 100%; height: 100%; display: block; }
+  .art-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,22,.15) 0%, rgba(10,14,22,0) 40%, rgba(10,14,22,.72) 100%); }
+  .art-hero .container { position: relative; z-index: 1; padding-bottom: 54px; width: 100%; }
+  .art-hero .eyebrow { color: rgba(255,255,255,.85); }
+  .art-hero h1 { max-width: 13em; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+  .art-hero .ai-note { position: absolute; right: 24px; top: 18px; z-index: 1; color: rgba(255,255,255,.7); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 72px; }
+  .two p { color: var(--char); font-size: 17px; margin: 0 0 16px; }
+  .portrait { border-radius: 14px; aspect-ratio: 1 / 1; max-width: 440px; justify-self: end; width: 100%; background: var(--soft); border: 1px solid var(--line); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 24px; }
+  .portrait svg { width: 64px; margin: 0 auto 12px; opacity: .45; }
+  .roots { margin-top: 80px; background: var(--panel); border-left: 4px solid var(--red); padding: 44px 48px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; }
+  .roots p { margin: 0 0 14px; font-size: 17px; color: var(--char); }
+  .fill { background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.28); padding: 14px 16px; color: var(--muted); font-size: 14px !important; }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 72px; }
+  .values div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .values p { color: var(--muted); margin: 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  .steps li { padding: 24px 22px; border-right: 1px solid var(--line); background: var(--panel); }
+  .steps li:last-child { border-right: 0; }
+  .steps li::before { counter-increment: s; content: "0" counter(s); display: block; font: 600 13px var(--mono); color: var(--red); margin-bottom: 10px; letter-spacing: .1em; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) { .two, .roots { grid-template-columns: 1fr; } .values { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(2) { border-right: 0; } .steps li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .roots { padding: 32px 24px; } }
+  @media (max-width: 560px) { .art-hero { min-height: 420px; } .steps { grid-template-columns: 1fr; } .steps li { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="mk-head" id="mkHead">
+  <div class="container">
+    <a class="mk-brand" data-link="home" href="#">
+      <svg viewBox="0 0 490 280" role="img" aria-label="MK logo"><defs><clipPath id="hm"><rect width="282" height="280"/></clipPath><clipPath id="hk"><rect x="265" width="225" height="280"/></clipPath></defs><rect width="490" height="280" fill="#fff"/><rect width="265" height="280" fill="#e1251b"/><rect x="282" width="208" height="280" fill="#000"/><g fill="none" stroke="#fff" stroke-width="17"><g clip-path="url(#hm)"><line x1="76.5" y1="0" x2="76.5" y2="280"/><polyline points="76.5,-20 178,268 273.5,-20"/><line x1="273.5" y1="0" x2="273.5" y2="280"/></g><g clip-path="url(#hk)"><line x1="282" y1="140" x2="500" y2="-6"/><line x1="282" y1="140" x2="500" y2="286"/></g></g></svg>
+      <span class="n">Michael Kloti, Inc.<small>Certified Professional Building Design</small></span>
+    </a>
+    <button class="mk-menu" type="button" aria-expanded="false" aria-controls="mkNav" onclick="var h=document.getElementById('mkHead');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="mk-nav" id="mkNav" aria-label="Site">
+      <a class="l" data-link="home" href="#">Home</a>
+      <a class="l" data-link="portfolio" href="#">Portfolio</a>
+      <a class="l" data-link="about" href="#">About</a>
+      <a class="l" data-link="reviews" href="#">Reviews</a>
+      <a class="l" data-link="contact" href="#">Contact</a>
+      <a class="btn" data-link="contact" data-hash="book" href="#">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="art-hero" aria-label="About Michael Kloti, Inc.">
+    <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: sunrise over a northern lake, with pine-covered hills and a small A-frame cabin on the shore">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a3f"/><stop offset=".45" stop-color="#5a5f72"/><stop offset=".72" stop-color="#c98a6b"/><stop offset="1" stop-color="#f1c69a"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a37e"/><stop offset=".35" stop-color="#6a6670"/><stop offset="1" stop-color="#1c2533"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3df"/><stop offset=".5" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ffd7a8" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="pine" viewBox="0 0 40 100"><path d="M20 0 L28 22 H24 L33 44 H27 L38 70 H23 V100 H17 V70 H2 L13 44 H7 L16 22 H12 Z"/></symbol>
+  </defs>
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <circle cx="760" cy="440" r="210" fill="url(#sun)" opacity=".9"/>
+  <circle cx="760" cy="440" r="54" fill="#fff1dc"/>
+  <!-- far hills -->
+  <path d="M0 430 C150 380 260 400 380 372 S620 330 760 380 S1000 350 1200 392 V480 H0 Z" fill="#7b6f7a" opacity=".75"/>
+  <path d="M0 462 C120 430 230 448 360 422 S600 404 740 438 S990 414 1200 440 V500 H0 Z" fill="#4e4d5c"/>
+  <!-- tree line -->
+  <g fill="#232a33">
+    <use href="#pine" x="20" y="360" width="46" height="120"/><use href="#pine" x="70" y="380" width="38" height="100"/>
+    <use href="#pine" x="112" y="340" width="52" height="140"/><use href="#pine" x="170" y="390" width="34" height="90"/>
+    <use href="#pine" x="210" y="366" width="44" height="116"/><use href="#pine" x="900" y="372" width="44" height="110"/>
+    <use href="#pine" x="950" y="350" width="52" height="132"/><use href="#pine" x="1008" y="384" width="36" height="96"/>
+    <use href="#pine" x="1050" y="356" width="48" height="126"/><use href="#pine" x="1104" y="378" width="40" height="104"/>
+    <use href="#pine" x="1150" y="360" width="46" height="120"/>
+    <path d="M0 470 H1200 V500 H0 Z"/>
+  </g>
+  <!-- shore and the cabin -->
+  <path d="M820 500 C880 486 980 482 1080 492 L1080 512 H820 Z" fill="#2b2f36"/>
+  <g transform="translate(905 418)">
+    <path d="M0 80 L46 0 L92 80 Z" fill="#171a1f"/>
+    <path d="M16 80 L46 26 L76 80 Z" fill="#f2b979"/>
+    <path d="M46 26 V80 M30 60 H62" stroke="#171a1f" stroke-width="2.4"/>
+    <rect x="-10" y="78" width="112" height="5" fill="#171a1f"/>
+  </g>
+  <!-- lake -->
+  <rect y="500" width="1200" height="260" fill="url(#lake)"/>
+  <g fill="#fff1dc" opacity=".55">
+    <rect x="700" y="520" width="120" height="3" rx="1.5"/><rect x="680" y="546" width="160" height="3" rx="1.5"/>
+    <rect x="712" y="574" width="96" height="3" rx="1.5"/><rect x="690" y="604" width="140" height="2.5" rx="1.2"/>
+    <rect x="726" y="638" width="68" height="2.5" rx="1.2"/>
+  </g>
+  <g fill="#f2b979" opacity=".5"><rect x="931" y="520" width="40" height="2.5"/><rect x="925" y="540" width="52" height="2"/></g>
+  <!-- the red line from the logo, as a horizon accent -->
+  <rect x="0" y="498" width="1200" height="3" fill="#e1251b" opacity=".85"/>
+</svg>
+</div>
+    <span class="ai-note">Illustration</span>
+    <div class="container">
+      <p class="eyebrow">About us</p>
+      <h1>Homes that belong to the land they stand on.</h1>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="two rv">
+      <div>
+        <h2>Michael Kloti, Inc.</h2>
+        <p>We are a Minnesota building design firm. We design custom homes, lake houses, remodels and additions, and we draw the construction and permit sets that get them built.</p>
+        <p>Every project starts with a one-hour conversation. We listen to how you live, walk the site or the house with you, and talk honestly about what's possible, the steps and a rough budget before anything is drawn.</p>
+        <p class="fill">[To fill in: Michael's background, years in practice, credentials and the kinds of projects he loves most. A few warm sentences in his own words work best.]</p>
+      </div>
+      <div class="portrait" aria-label="Photo of Michael to be added">
+        <div><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="24" cy="17" r="9"/><path d="M8 44 C8 32 16 28 24 28 S40 32 40 44"/></svg>Photo of Michael</div>
+      </div>
+    </section>
+
+    <section class="roots rv" aria-label="Our roots">
+      <div>
+        <p class="eyebrow">Our roots</p>
+        <h2>Who we are, and where we come from</h2>
+      </div>
+      <div>
+        <p>Michael Kloti, Inc. is a Native American&#8209;owned business.</p>
+        <p class="fill">[To fill in, in the owners' own words: your Nation or community, what that heritage means to you, and how it shapes the way you design, such as respect for the land, building for the generations after us, or working closely with family and community. If you'd like to include art, language or symbols from your Nation, a piece by a Native artist you know is the best choice.]</p>
+      </div>
+    </section>
+
+    <section class="values rv" aria-label="How we work">
+      <div><h3>Listen first</h3><p>The design starts with your life, your site and your budget, not a stock plan.</p></div>
+      <div><h3>Respect the land</h3><p>Homes placed for the light, the views and the water, and built to sit lightly on the site.</p></div>
+      <div><h3>Build to last</h3><p>Clear drawings, sound details and practical materials, so the home serves the next generation too.</p></div>
+    </section>
+
+    <section class="rv" aria-label="Our process" style="margin-top:80px">
+      <p class="eyebrow">How it works</p>
+      <h2>From the first line to the finished home</h2>
+      <ol class="steps">
+        <li><h3>Consultation</h3><p>One hour together, in person or on video, to understand what you need.</p></li>
+        <li><h3>Concept</h3><p>Sketches and 3D views, refined with you until it feels right.</p></li>
+        <li><h3>Drawings</h3><p>The design presented as plans, elevations and 3D views, then the construction and permit set.</p></li>
+        <li><h3>Coordination &amp; build</h3><p>We work with the general contractor, subcontractors, interior designers, structural engineers, surveyors and the city to take the design to build.</p></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<section class="mk-cta" aria-label="Book a consultation">
+  <div class="container rv">
+    <div>
+      <div class="rule"></div>
+      <h2>Start with a <em>1&#8209;hour</em> consultation.</h2>
+      <p>Sit down with Michael, in person or on video. Bring your lot, your house or just an idea, and leave with a clear plan for the next steps and a rough budget.</p>
+      <div class="actions">
+        <a class="btn light" data-link="contact" data-hash="book" href="#">Book a consultation</a>
+        <a class="btn outline-light" data-phone-link href="#">Call <span data-phone></span></a>
+      </div>
+    </div>
+    <ul class="mk-contact">
+      <li data-if="phone"><b>Phone</b><a data-phone-link href="#"><span data-phone></span></a></li>
+      <li data-if="email"><b>Email</b><a data-email-link href="#"><span data-email></span></a></li>
+      <li data-if="address"><b>Office</b><span data-address></span></li>
+      <li data-if="area"><b>Service area</b><span data-area></span></li>
+    </ul>
+  </div>
+</section>
+<footer class="mk-foot">
+  <div class="container">
+    <span>&copy; <span data-year></span> Michael Kloti, Inc. &middot; Certified Professional Building Design</span>
+    <nav aria-label="Footer">
+      <a data-link="portfolio" href="#">Portfolio</a><a data-link="about" href="#">About</a><a data-link="reviews" href="#">Reviews</a><a data-link="contact" href="#">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+/* Site settings: page addresses and contact details. Filled in by build.py from site-config.json. */
+var MK_SITE = {"current": "about", "links": {"home": "index.html", "portfolio": "portfolio.html", "about": "about.html", "reviews": "reviews.html", "contact": "contact.html", "clientLogin": ""}, "contact": {"phone": "(612) 887-9823", "email": "", "address": "1101 18 1/2 Ave NE #2, Minneapolis, MN 55418", "area": "Minneapolis–St. Paul and greater Minnesota"}, "bookingUrl": "", "apiUrl": "", "wixLinks": {}};
+(function () {
+  "use strict";
+  var S = MK_SITE, links = S.links || {}, c = S.contact || {};
+  /* Shown inside a Wix page (an iframe): menu links open the matching Wix page in the whole window. */
+  var framed = false; try { framed = window.top !== window.self; } catch (x) { framed = true; }
+  if (framed && S.wixLinks && S.wixLinks.home) { links = Object.assign({}, links, S.wixLinks); }
+  var abs = function (u) { return /^https:\/\//.test(u || ""); };
+  [].forEach.call(document.querySelectorAll("[data-link]"), function (a) {
+    var key = a.getAttribute("data-link"), url = links[key];
+    if (!url) return;
+    var hash = a.getAttribute("data-hash");
+    a.href = url + (hash ? "#" + hash : "");
+    if (abs(url)) a.target = "_top"; /* inside Wix the page sits in a frame: open links in the whole window */
+    if (key === S.current && a.classList.contains("l")) a.setAttribute("aria-current", "page");
+  });
+  var fill = function (sel, text) { [].forEach.call(document.querySelectorAll(sel), function (n) { n.textContent = text; }); };
+  fill("[data-phone]", c.phone || ""); fill("[data-email]", c.email || ""); fill("[data-address]", c.address || ""); fill("[data-area]", c.area || "");
+  fill("[data-year]", String(new Date().getFullYear()));
+  var tel = (c.phone || "").replace(/[^0-9+]/g, "");
+  [].forEach.call(document.querySelectorAll("[data-phone-link]"), function (a) { if (tel) a.href = "tel:" + tel; else a.hidden = true; });
+  [].forEach.call(document.querySelectorAll("[data-email-link]"), function (a) { if (c.email) a.href = "mailto:" + c.email; });
+  [].forEach.call(document.querySelectorAll("[data-if]"), function (n) { if (!c[n.getAttribute("data-if")]) n.hidden = true; });
+  /* Sections fade up as they come into view. */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    [].forEach.call(rv, function (n) { io.observe(n); });
+  } else { [].forEach.call(rv, function (n) { n.classList.add("in"); }); }
+})();
+</script>
+
+</body>
+</html>

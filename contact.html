@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Consultation | Michael Kloti, Inc.</title>
+<meta name="claude:search" content="Website pages for a Minnesota building design firm: home with a 3D lake house that goes from blueprint to built, portfolio, about, client reviews and a consultation booking page. Black, white and grey with a red accent and a blueprint blue.">
+<meta name="description" content="Book a 1-hour design consultation with Michael Kloti, Inc., or get in touch.">
+<style>
+  /* One continuous dark page: a faint blueprint grid and soft light run under every section, so the page flows without hard bands. */
+  :root { --bg: #0b0d10; --bg2: #101318; --panel: rgba(255,255,255,.035); --panel2: #14181e; --line: rgba(255,255,255,.12);
+    --ink: #f3f3f1; --char: #d5d7da; --muted: #9ea4ad; --soft: #14181e; --paper: #0b0d10;
+    --red: #e1251b; --blue: #0f3a66; --glow: #2f6fb8;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "SF Mono", Menlo, Consolas, monospace; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; position: relative; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vw 50vh at 85% 10%, rgba(47,111,184,.16), transparent 70%),
+      radial-gradient(50vw 50vh at 5% 70%, rgba(225,37,27,.07), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 47px, rgba(170,200,240,.045) 47px 48px),
+      repeating-linear-gradient(90deg, transparent 0 47px, rgba(170,200,240,.045) 47px 48px),
+      var(--bg); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  section { position: relative; }
+
+  /* Sections drift in as they reach the screen. */
+  .rv { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Header */
+  .mk-head { position: sticky; top: 0; z-index: 60; background: rgba(11,13,16,.72); border-bottom: 1px solid rgba(255,255,255,.08); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
+  .mk-head .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; }
+  .mk-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .mk-brand svg { width: 54px; height: auto; flex: none; }
+  .mk-brand .n { font-size: 17px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; }
+  .mk-brand .n small { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .mk-nav { display: flex; align-items: center; gap: 28px; }
+  .mk-nav a.l { text-decoration: none; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--char); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .mk-nav a.l:hover, .mk-nav a.l[aria-current="page"] { color: #fff; border-bottom-color: var(--red); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #0b0d10; font: 600 13px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.ghost, .btn.outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  .btn.ghost:hover, .btn.outline-light:hover { border-color: #fff; background: rgba(255,255,255,.07); }
+  .btn.light { background: #fff; color: #0b0d10; border-color: #fff; }
+  .btn.light:hover { background: var(--red); color: #fff; border-color: var(--red); }
+  .mk-menu { display: none; }
+  @media (max-width: 960px) {
+    .mk-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: rgba(11,13,16,.97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 28px 22px; }
+    .mk-nav a.l { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .mk-nav .btn { margin-top: 16px; }
+    .mk-head.open .mk-nav { display: flex; }
+    .mk-menu { display: inline-flex; background: none; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 16px; font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .mk-brand svg { width: 44px; }
+    .mk-brand .n { font-size: 15px; }
+    .mk-brand .n small { font-size: 8.5px; }
+  }
+
+  /* Type */
+  .page-head { padding: 96px 0 44px; }
+  .eyebrow { display: inline-block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
+  .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--red); vertical-align: middle; margin-right: 10px; }
+  h1 { font-size: clamp(42px, 7vw, 88px); line-height: 1; letter-spacing: -0.025em; margin: 0 0 22px; font-weight: 700; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; text-wrap: balance; }
+  h1 em, h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,.85); }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .intro { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 700px; margin: 0; }
+  .tag { display: inline-block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 4px 10px; }
+  .ai-note { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .band { padding: clamp(70px, 10vw, 130px) 0; }
+
+  /* Footer */
+  .mk-cta { margin-top: 40px; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15,58,102,.25), rgba(11,13,16,0) 70%); }
+  .mk-cta .container { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; padding-top: 90px; padding-bottom: 70px; }
+  .mk-cta h2 { color: #fff; }
+  .mk-cta p { color: var(--muted); font-size: 18px; max-width: 540px; margin: 0 0 28px; }
+  .mk-cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mk-cta .rule { width: 44px; height: 3px; background: var(--red); margin-bottom: 24px; }
+  .mk-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; align-content: start; }
+  .mk-contact li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .mk-contact b { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .mk-contact a, .mk-contact span { color: #fff; text-decoration: none; font-size: 18px; }
+  .mk-contact a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 5px; }
+  .mk-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .mk-foot .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 26px; }
+  .mk-foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .mk-foot a { color: var(--char); text-decoration: none; }
+  .mk-foot a:hover { color: #fff; }
+  @media (max-width: 820px) { .mk-cta .container { grid-template-columns: 1fr; gap: 36px; padding-top: 64px; } .page-head { padding: 56px 0 30px; } }
+  @media (max-width: 560px) { .container { padding: 0 18px; } .mk-cta .actions .btn { width: 100%; } }
+
+  .facts { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 760px; }
+  .facts li { border-top: 1px solid var(--line); padding-top: 10px; font-size: 14px; color: var(--muted); }
+  .facts b { display: block; color: var(--ink); font-size: 20px; line-height: 1.2; }
+  .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; margin-top: 20px; }
+  .panel { border: 1px solid var(--line); background: var(--panel); padding: 30px; border-radius: 14px; }
+  .panel + .panel { margin-top: 22px; }
+  .panel.dark { background: linear-gradient(140deg, #0f3a66, #0a2240); color: #fff; border-color: rgba(255,255,255,.18); }
+  .panel.dark p { color: rgba(255,255,255,.78); }
+  .panel h2 { font-size: 24px; }
+  .panel p { color: var(--muted); margin: 0 0 18px; }
+  .clist { list-style: none; margin: 0; padding: 0; }
+  .clist li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .clist li:first-child { border-top: 0; padding-top: 0; }
+  .clist b { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .clist a, .clist span { font-size: 17px; color: var(--ink); text-decoration: none; }
+  .clist a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+  /* Request form */
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label.f { display: block; margin-bottom: 14px; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  label.f input, label.f select, label.f textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,.2); background: #0e1115; font: 400 15px var(--sans); color: var(--ink); }
+  label.f textarea { resize: vertical; min-height: 92px; }
+  label.f input:focus, label.f select:focus, label.f textarea:focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); background: #13171d; }
+  .count { float: right; font-size: 12px; }
+  .agree { display: flex; gap: 11px; align-items: flex-start; margin: 10px 0; font-size: 14px; line-height: 1.45; cursor: pointer; color: var(--char); }
+  .agree input { margin-top: 3px; width: 17px; height: 17px; flex: none; accent-color: #e1251b; }
+  .hp { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .msg { margin: 12px 0 0; font-size: 14px; min-height: 1em; }
+  .msg.err { color: #ff8a7e; }
+  .done h2 { color: #8fdc9a; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .row, .facts { grid-template-columns: 1fr; } .panel { padding: 22px 18px; } .panel .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="mk-head" id="mkHead">
+  <div class="container">
+    <a class="mk-brand" data-link="home" href="#">
+      <svg viewBox="0 0 490 280" role="img" aria-label="MK logo"><defs><clipPath id="hm"><rect width="282" height="280"/></clipPath><clipPath id="hk"><rect x="265" width="225" height="280"/></clipPath></defs><rect width="490" height="280" fill="#fff"/><rect width="265" height="280" fill="#e1251b"/><rect x="282" width="208" height="280" fill="#000"/><g fill="none" stroke="#fff" stroke-width="17"><g clip-path="url(#hm)"><line x1="76.5" y1="0" x2="76.5" y2="280"/><polyline points="76.5,-20 178,268 273.5,-20"/><line x1="273.5" y1="0" x2="273.5" y2="280"/></g><g clip-path="url(#hk)"><line x1="282" y1="140" x2="500" y2="-6"/><line x1="282" y1="140" x2="500" y2="286"/></g></g></svg>
+      <span class="n">Michael Kloti, Inc.<small>Certified Professional Building Design</small></span>
+    </a>
+    <button class="mk-menu" type="button" aria-expanded="false" aria-controls="mkNav" onclick="var h=document.getElementById('mkHead');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="mk-nav" id="mkNav" aria-label="Site">
+      <a class="l" data-link="home" href="#">Home</a>
+      <a class="l" data-link="portfolio" href="#">Portfolio</a>
+      <a class="l" data-link="about" href="#">About</a>
+      <a class="l" data-link="reviews" href="#">Reviews</a>
+      <a class="l" data-link="contact" href="#">Contact</a>
+      <a class="btn" data-link="contact" data-hash="book" href="#">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-head rv">
+      <p class="eyebrow">Contact</p>
+      <h1>Book a <em>consultation</em></h1>
+      <p class="intro">Every project starts with one hour with Michael. We listen, look at what you have, and talk through what's possible, the likely steps and a rough budget.</p>
+      <ul class="facts">
+        <li><b>1 hour</b>with Michael</li>
+        <li><b>In person or video</b>whichever suits you</li>
+        <li><b>A clear plan</b>for your next steps</li>
+      </ul>
+    </div>
+
+    <div class="layout rv" id="book">
+      <div>
+        <section class="panel dark" aria-label="Book online">
+          <h2>Pick a time</h2>
+          <p id="bookText">Choose a time that works for you and you'll get a confirmation by email.</p>
+          <a class="btn light" id="bookBtn" href="#" target="_top" hidden>See open times</a>
+          <a class="btn light" id="callBtn" data-phone-link href="#">Call to book: <span data-phone></span></a>
+        </section>
+        <section class="panel" aria-label="Contact details">
+          <h2>Get in touch</h2>
+          <ul class="clist">
+            <li data-if="phone"><b>Phone</b><a data-phone-link href="#"><span data-phone></span></a></li>
+            <li data-if="email"><b>Email</b><a data-email-link href="#"><span data-email></span></a></li>
+            <li data-if="address"><b>Office</b><span data-address></span></li>
+            <li data-if="area"><b>Service area</b><span data-area></span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div>
+        <form class="panel" id="consultForm" novalidate>
+          <h2>Or send a request</h2>
+          <p>Tell us a little about your project and we'll get back to you to find a time.</p>
+          <div class="row">
+            <label class="f">First name<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+            <label class="f">Last name<input name="lastName" autocomplete="family-name" required maxlength="60"></label>
+          </div>
+          <div class="row">
+            <label class="f">Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label class="f">Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+()\-. ]{7,30}" maxlength="30"></label>
+          </div>
+          <label class="f">Project address<input name="address" autocomplete="street-address" required minlength="5" maxlength="300" placeholder="Street, city, state, ZIP"></label>
+          <label class="f">Project type<select name="projectType" id="projectType" required><option value="">Choose…</option></select></label>
+          <label class="f">About your project, in a sentence <span class="count" id="count"></span>
+            <textarea name="about" id="about" required maxlength="180" placeholder="For example: we'd like to open up the kitchen and add a back deck."></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="agree"><input type="checkbox" name="shareOk" required> I agree to share my details with Michael Kloti, Inc.</label>
+          <label class="agree"><input type="checkbox" name="contactOk" required> It's OK to contact me about my project.</label>
+          <div style="margin-top:18px"><button class="btn" type="submit" id="go">Send request</button></div>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+        <section class="panel done" id="done" hidden>
+          <h2>Thank you</h2>
+          <p>We've received your request. Someone from Michael Kloti, Inc. will be in touch shortly to set up your 1-hour consultation.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<section class="mk-cta" aria-label="Book a consultation">
+  <div class="container rv">
+    <div>
+      <div class="rule"></div>
+      <h2>Start with a <em>1&#8209;hour</em> consultation.</h2>
+      <p>Sit down with Michael, in person or on video. Bring your lot, your house or just an idea, and leave with a clear plan for the next steps and a rough budget.</p>
+      <div class="actions">
+        <a class="btn light" data-link="contact" data-hash="book" href="#">Book a consultation</a>
+        <a class="btn outline-light" data-phone-link href="#">Call <span data-phone></span></a>
+      </div>
+    </div>
+    <ul class="mk-contact">
+      <li data-if="phone"><b>Phone</b><a data-phone-link href="#"><span data-phone></span></a></li>
+      <li data-if="email"><b>Email</b><a data-email-link href="#"><span data-email></span></a></li>
+      <li data-if="address"><b>Office</b><span data-address></span></li>
+      <li data-if="area"><b>Service area</b><span data-area></span></li>
+    </ul>
+  </div>
+</section>
+<footer class="mk-foot">
+  <div class="container">
+    <span>&copy; <span data-year></span> Michael Kloti, Inc. &middot; Certified Professional Building Design</span>
+    <nav aria-label="Footer">
+      <a data-link="portfolio" href="#">Portfolio</a><a data-link="about" href="#">About</a><a data-link="reviews" href="#">Reviews</a><a data-link="contact" href="#">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>
+/* Site settings: page addresses and contact details. Filled in by build.py from site-config.json. */
+var MK_SITE = {"current": "contact", "links": {"home": "index.html", "portfolio": "portfolio.html", "about": "about.html", "reviews": "reviews.html", "contact": "contact.html", "clientLogin": ""}, "contact": {"phone": "(612) 887-9823", "email": "", "address": "1101 18 1/2 Ave NE #2, Minneapolis, MN 55418", "area": "Minneapolis–St. Paul and greater Minnesota"}, "bookingUrl": "", "apiUrl": "", "wixLinks": {}};
+(function () {
+  "use strict";
+  var S = MK_SITE, links = S.links || {}, c = S.contact || {};
+  /* Shown inside a Wix page (an iframe): menu links open the matching Wix page in the whole window. */
+  var framed = false; try { framed = window.top !== window.self; } catch (x) { framed = true; }
+  if (framed && S.wixLinks && S.wixLinks.home) { links = Object.assign({}, links, S.wixLinks); }
+  var abs = function (u) { return /^https:\/\//.test(u || ""); };
+  [].forEach.call(document.querySelectorAll("[data-link]"), function (a) {
+    var key = a.getAttribute("data-link"), url = links[key];
+    if (!url) return;
+    var hash = a.getAttribute("data-hash");
+    a.href = url + (hash ? "#" + hash : "");
+    if (abs(url)) a.target = "_top"; /* inside Wix the page sits in a frame: open links in the whole window */
+    if (key === S.current && a.classList.contains("l")) a.setAttribute("aria-current", "page");
+  });
+  var fill = function (sel, text) { [].forEach.call(document.querySelectorAll(sel), function (n) { n.textContent = text; }); };
+  fill("[data-phone]", c.phone || ""); fill("[data-email]", c.email || ""); fill("[data-address]", c.address || ""); fill("[data-area]", c.area || "");
+  fill("[data-year]", String(new Date().getFullYear()));
+  var tel = (c.phone || "").replace(/[^0-9+]/g, "");
+  [].forEach.call(document.querySelectorAll("[data-phone-link]"), function (a) { if (tel) a.href = "tel:" + tel; else a.hidden = true; });
+  [].forEach.call(document.querySelectorAll("[data-email-link]"), function (a) { if (c.email) a.href = "mailto:" + c.email; });
+  [].forEach.call(document.querySelectorAll("[data-if]"), function (n) { if (!c[n.getAttribute("data-if")]) n.hidden = true; });
+  /* Sections fade up as they come into view. */
+  var rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    [].forEach.call(rv, function (n) { io.observe(n); });
+  } else { [].forEach.call(rv, function (n) { n.classList.add("in"); }); }
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var S = MK_SITE;
+  // Online booking (for example a Wix Bookings service page). Without it, visitors are asked to call or send a request.
+  if (/^https:\/\//.test(S.bookingUrl || "")) { $("bookBtn").href = S.bookingUrl; $("bookBtn").hidden = false; $("callBtn").hidden = true; }
+  else { $("bookText").textContent = "Online booking is coming soon. Call us to pick a time, or send a request and we'll call you."; }
+
+  var api = (S.apiUrl || "").replace(/\/+$/, "");
+  var TYPES = [["new_home","New home"],["remodel","Remodel"],["addition","Addition"],["kitchen","Kitchen"],["bathroom","Bathroom"],["basement","Basement"],
+    ["adu","ADU (backyard cottage)"],["commercial_new","New commercial building"],["commercial_renovation","Commercial renovation"],
+    ["tenant_improvement","Tenant improvement"],["multifamily","Multifamily"],["landscape","Landscape"],["historic_restoration","Historic restoration"],["other","Something else"]];
+  var sel = $("projectType");
+  TYPES.forEach(function (t) { var o = document.createElement("option"); o.value = t[0]; o.textContent = t[1]; sel.appendChild(o); });
+  var labelOf = function (id) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === id) return TYPES[i][1]; return id; };
+  var about = $("about"), count = function () { $("count").textContent = about.value.length + " / " + about.maxLength; };
+  about.addEventListener("input", count); count();
+
+  var f = $("consultForm");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (n) { return f.elements[n].value.trim(); };
+    $("msg").className = "msg err";
+    if (!f.checkValidity()) {
+      var bad = f.querySelector(":invalid");
+      $("msg").textContent = bad && bad.type === "checkbox" ? "Please tick both boxes to continue." : "Please fill in every field.";
+      if (bad) bad.focus(); return;
+    }
+    if (!api) { $("msg").textContent = "Online requests open very soon. Please call us in the meantime."; return; }
+    var lead = { firstName: v("firstName"), lastName: v("lastName"), email: v("email"), phone: v("phone"), address: v("address"),
+      shareOk: true, contactOk: true, source: "consult_request", interest: (labelOf(v("projectType")) + ": " + v("about").replace(/\s+/g, " ")).slice(0, 200),
+      website: f.elements.website.value };
+    $("go").disabled = true; $("msg").className = "msg"; $("msg").textContent = "Sending…";
+    fetch(api + "/v1/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lead) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var er = new Error(j.error || "Something went wrong. Please try again."); er.status = r.status; throw er; } return j; }); })
+      .then(function () { f.hidden = true; $("done").hidden = false; })
+      .catch(function (err) {
+        $("go").disabled = false; $("msg").className = "msg err";
+        $("msg").textContent = err.status === 429 ? "Too many tries in a row. Please wait a minute and try again."
+          : (err.name === "TypeError") ? "We couldn't send your request right now. Please call us instead." : err.message;
+      });
+  });
+})();
+</script>
+</body>
+</html>
